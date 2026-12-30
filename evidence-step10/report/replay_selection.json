@@ -1,0 +1,62 @@
+{
+  "both-success-time-tradeoff": {
+    "case": "b10-102601-16-4-nominal",
+    "network": "N0",
+    "jobs": [
+      27,
+      28
+    ],
+    "methods": [
+      "C9A-net",
+      "D-rule"
+    ],
+    "outcomes": [
+      "success",
+      "success"
+    ],
+    "ticks": [
+      107,
+      136
+    ]
+  },
+  "decentralized-only": {
+    "case": "b10-102601-16-4-nominal",
+    "network": "N2",
+    "jobs": [
+      30,
+      31
+    ],
+    "methods": [
+      "C9A-net",
+      "D-rule"
+    ],
+    "outcomes": [
+      "tick_budget",
+      "success"
+    ],
+    "ticks": [
+      240,
+      116
+    ]
+  },
+  "central-only": {
+    "case": "b10-102601-16-4-tight",
+    "network": "N0",
+    "jobs": [
+      39,
+      40
+    ],
+    "methods": [
+      "C9A-net",
+      "D-rule"
+    ],
+    "outcomes": [
+      "success",
+      "battery_failure"
+    ],
+    "ticks": [
+      136,
+      47
+    ]
+  }
+}

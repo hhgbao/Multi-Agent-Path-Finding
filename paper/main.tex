@@ -1,0 +1,229 @@
+\documentclass[letterpaper,10pt,conference]{ieeeconf}
+\overrideIEEEmargins
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{balance}
+\input{numbers.tex}
+
+\title{\LARGE\bf Comparative Evaluation of Centralized and Decentralized\\Multi-Agent Path Finding for Battery-Constrained Robot Charging\\Across Fleet Load and Communication Conditions}
+% Replace this block with verified names, affiliations, and contact details.
+\author{[Author names and affiliations]}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+\raggedbottom
+
+\begin{abstract}
+Robot fleets with limited charging ports must coordinate service and motion before individual batteries are depleted. We compare a networked centralized system using Hungarian assignment and EECBS with decentralized policies that use onboard observations and short-range messages. In the frozen confirmatory benchmark, the centralized and decentralized rule-based systems qualified \ZeroCentral/36 and \ZeroRule/36 teams under nominal communication and \FiveCentral/36 and \FiveRule/36 under a temporary blackout. Under persistent packet loss and link delay, the rule-based system qualified \TwoRule/36 teams in each condition, while the centralized system qualified zero. Trace analysis links those failures to the same-tick observation requirement and the one-step command cycle, respectively. A separate development ablation increases centralized completion under 30\% loss to \DevTwoBuffered/16 teams with buffered commands and \DevTwoCharging/16 with authorized local charging, compared with \DevTwoRule/16 for the decentralized rule. Imitation-based station selection improves pooled team completion in the larger confirmatory branch, with longer makespan on joint successes, and trails the rule on the smaller holdout. The results identify the communication and execution assumptions that govern this comparison.
+\end{abstract}
+
+\section{Introduction}
+A low-battery robot may reach a charging port only to find it occupied, exhaust its battery while waiting, or obstruct another robot on the way to the exit. With a limited number of shared ports, completing the task requires a compatible combination of station assignment, path planning and charging service. A centralized controller can coordinate these decisions across the fleet. Its ability to keep executing depends on what reports it receives and on how commands reach the robots. A decentralized controller can continue acting on local information during a link outage, but it may have an incomplete picture of queues and routing interactions.
+
+We study a release--charge--exit task on a discrete grid. A team succeeds when every robot has completed charging and reached the common exit with sufficient energy before the time budget. This team criterion makes the last robot matter. We also report individual exits, since two fleets with equal team success may serve different numbers of robots.
+
+The study asks two questions. \textbf{RQ1} asks how qualified completion and makespan change across fleet sizes, numbers of ports and communication profiles for the two implemented architectures. \textbf{RQ2} asks how imitation-based station selection affects completion and time within the decentralized system. In a confirmatory benchmark, both questions use policies and evaluation settings frozen before execution. We then trace the mechanism behind the communication failures and run a development ablation with three alternative centralized protocols.
+
+The contributions are a matched comparison under a common simulator, a trace and timing analysis that identifies two failure mechanisms of the original centralized protocol, and an evaluation of learning that includes both the held-out negative result and the larger-benchmark gains. The development ablation shows how the conclusions change when the centralized receiver can execute a short command sequence and robots can continue authorized charging during a message gap.
+
+\section{Related Work}
+\textbf{Charging and fleet coordination.} Ravankar et al.~\cite{ravankar} assign robots to limited charging points using battery state, priority and location. Gao and Bhattacharya~\cite{gao} analyze centralized and noncooperative charging strategies. Vu and Bonakdarpour~\cite{vu} optimize assignment, paths and energy replenishment for heterogeneous teams. Recent work models energy and charging alongside online path repair in lifelong MAPF~\cite{luo}. Our task starts with a fleet seeking a charge and ends at a common exit. We vary the execution and communication protocols under matched physical inputs to examine which mechanisms govern completion.
+
+\textbf{Routing and execution.} MAPF provides common definitions of simultaneous movement and conflicts~\cite{stern}. Our central reference uses Hungarian assignment~\cite{kuhn} and EECBS~\cite{eecbs}. EECBS's bounded-suboptimality result concerns the path-search problem and its assumptions. The charging task additionally includes queues, energy and communication. PIBT~\cite{pibt} illustrates priority-based local coordination in iterative MAPF. Our local policy uses its own energy and service rules. Temporal plan graphs~\cite{su} and delay-introduction methods~\cite{kottinger} address execution disruptions using precedence or additional waits. This work uses a simpler synchronized receiver to test what happens when one transmission can authorize several physical steps.
+
+\textbf{Learning from an expert.} Behavior cloning may visit unfamiliar states when errors compound during rollout. DAgger~\cite{dagger} aggregates expert labels in states reached by the learner. We apply this idea to station selection with a centralized expert and local student inputs. Route execution and safety logic remain rule-based, which lets us compare the effect of substituting the learned score within the same execution stack.
+
+\section{Problem and System}
+\subsection{Common simulation model}
+A fixture specifies a four-neighbor grid, static obstacles, capacity-one charging ports, one EXIT cell, and each robot's initial position, battery and earliest request tick. Before release a robot occupies its start cell and pays idle energy. A robot becomes eligible to request service once released and below 30\% state of charge (SoC). Moving one cell costs 0.5 percentage points and an undocked idle tick costs 0.1. An authorized charge action adds up to 5 points, capped at its target. Policies can stabilize at 20\% and then resume to 90\%. Full-charge release and a valid arrival at EXIT remove the robot from traffic. We use a 2-point energy reserve for dispatch estimates and a 50\% SoC threshold to qualify an exit.
+
+The simulator validates joint motions and service intents against obstacle, vertex, edge-swap, buffer and capacity constraints. It records violations and terminates on depletion or a physical violation. Physical steps advance the world clock independently of packet availability. An active robot whose action is unavailable waits and pays idle energy. A docked robot requires a charge action to gain energy. This separation between the physical transition and the source of the command is central to the protocol ablation.
+
+\subsection{Centralized policy and transport}
+C9A-net sends a position and SoC report per robot and an aggregate station availability packet every network tick. The server assembles a complete set with one common timestamp, updates its replica and advances the charging controller. The controller assigns charging slots with a Hungarian solver, routes using EECBS with weight 1.2, and uses designated waiting cells and a flow-based exit policy. The configured EECBS cutoff is 2\,s per search with a retry limit of two. A single atomic downlink carries the actions for the next team step. The server keeps one batch outstanding and discards reports from before its application before accepting the next snapshot. The centralized comparison uses this networked information path. A direct-observation variant, C9A-ideal, serves as the expert and a separate reference under its native wall-time budget.
+
+\subsection{Decentralized policy}
+Each decentralized robot receives a detached local view with its own position, SoC and phase, the static map, nearby robot positions, station readings and delivered messages. Robot sensing uses a Chebyshev radius of five cells. Peer and station links use Manhattan radius eight, with up to eight peers per sender. Beacon observations expire after six ticks and base peer-message validity is five ticks. Intent messages can inform peers about station choice and estimated arrival. Station commitments expire and confer no right of entry.
+
+D-rule evaluates reachable ports using estimated distance, waiting time and energy margin. Its waiting estimate includes admission signals, observed occupancy and information age. A minimum dwell and station-switching threshold limit oscillation between choices. The robot routes through currently usable cells, can use staging or parking cells, and can attempt an alternate direction or station when progress stalls. The local action guard receives a single robot view and vetoes unsafe proposals. The simulator validates the resulting joint step. It elects no movement winner for the decentralized policies. The policy issues charging actions locally at its dock and leaves for EXIT after full charge.
+
+\subsection{Imitation-based station selection}
+D-BC labels eligible local observations using the 9A expert's committed station assignment or a defer outcome. The offline feature builder uses proprioception, candidate distances, inferred waiting and energy margins, and received-intent or beacon features available at the decision tick. A causal local proxy supplies intent features along expert trajectories, since 9A has no peer broadcasts. An action mask removes infeasible choices. A shared 128/64-unit ReLU MLP scores candidates and a defer option. BC uses AdamW at $3{\times}10^{-4}$, batch size 256 and up to 30 epochs, with normalization fit on training inputs. Finalists from three training seeds are compared on closed-loop validation.
+
+The dataset split groups by map family, with 14 original training families, three validation families and three test families. The split audit checks canonical geometry, layouts, fixture hashes and seeds for overlap. DAgger-style training adds expert relabels of reachable learner states on training fixtures. The frozen D-learn checkpoint is round 1, chosen on validation. Round 1 uses 192 original and 64 relabeled examples per update. At test time the expert is absent and each robot scores its own feasible stations. Movement, charging and the safety guard share the D-rule execution stack. Learned deferral is allowed only under the local policy's bounded conditions.
+
+\section{Experimental Design}
+\textbf{Network profiles.} N0 adds no network impairment. N2 drops each packet with probability 0.30 using a seeded hash over packet identifiers. N4 adds three ticks to each link. N5 blocks delivery during network ticks 30--49 inclusive. We hold profile and network seed fixed within a matched comparison. The controllers generate different numbers and types of packets, so matching the seed controls the fault generator without imposing identical packet histories. Local sensing and direct dock contact remain available during outage. Native link delays still apply.
+
+\textbf{Confirmatory suite.} Branch B crosses 16, 32 and 50 robots, four and eight ports, two energy levels, four network profiles and three separately authored map families with one placement and link seed each. Each of the 36 fixtures per profile is run by C9A-net, D-rule and D-learn, giving 432 runs. Starts and release schedules are nested within each family. Port variants at a given load and energy level share initial SoC. Nominal SoC is sampled between 24\% and 29\%. Tight SoC adds reserve and wait costs to an isolated route estimate with a smaller remaining margin. Isolated reachability is a fixture check. Shared traffic can still make such cases fail. Branch A adds 27 runs on nine original held-out fixtures with 6/10/14 robots, using D-rule, D-BC and D-learn under N0. Three C9A-ideal reference runs at 16 robots and eight ports are separate from the matched estimates. All 462 registered runs have recorded outcomes.
+
+\textbf{Endpoints.} Qualified team success requires every robot to qualify at EXIT within 240 physical ticks, without depletion or a recorded physical violation. Qualified individual exits include robots that qualify before their episode fails. Wait measures time from first eligible demand to first docking and includes travel. Its P95 is computed only among served robots and is read with unserved demand. For paired makespan we report right minus left in physical ticks on joint qualified successes, alongside the four paired outcome counts. Our comparisons are descriptive and use a frozen local manifest. Robot outcomes and reused fixtures are clustered within their families.
+
+\begin{table}[t]
+\caption{Confirmatory branch B. C, D, and L denote C9A-net, D-rule, and D-learn. Each method has 36 teams and 1,176 robot opportunities per profile.}
+\label{tab:core}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Qualified teams}&\multicolumn{3}{c}{Qualified robot exits}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Profile & C & D & L & C & D & L\\
+\midrule
+\CoreZero \CoreTwo \CoreFour \CoreFive
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Confirmatory architecture pairs. Time is D-rule minus C9A-net on joint successes. A dash is undefined.}
+\label{tab:pair}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Profile & Both & C only & D only & Neither & Mean $\Delta t$\\
+\midrule
+\PairZero \PairTwo \PairFour \PairFive
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Confirmatory Results}
+\subsection{RQ1: Architecture and network conditions}
+Table~\ref{tab:core} shows the change in ranking across profiles. C9A-net qualifies \ZeroCentral/36 teams under N0 and \FiveCentral/36 under N5. D-rule qualifies \ZeroRule/36 and \FiveRule/36, respectively. Under loss and delay D-rule qualifies \TwoRule/36 and \FourRule/36, while C9A-net has zero qualified teams. D-rule's advantage under those impairments coexists with a substantial service deficit. Three raw completion outcomes across the full benchmark miss the per-robot EXIT SoC criterion and count as unqualified.
+
+Makespan answers a different question. D-rule is \NominalMagnitude{} ticks slower on the \NominalJoint{} joint N0 successes, and \OutageMagnitude{} ticks faster on the \OutageJoint{} joint N5 successes (Table~\ref{tab:pair}). Each of the six N5 pairs has 16 robots. D-rule wins three of those pairs and C9A-net wins the other three. In \OutageOnlyCentral{} additional N5 cases only C9A-net qualifies. The N2 and N4 pairs have no joint qualified success and leave a conditional time difference undefined.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/load.png}
+\caption{Confirmatory architecture differences by load and port count. Each cell contains six matched fixtures from three families and two energy settings. A zero also occurs when both methods qualify zero teams.}
+\label{fig:load}
+\end{figure}
+
+\textbf{Load and partial completion.} Fig.~\ref{fig:load} shows where these gains occur. At 50 robots, C9A-net qualifies four of six teams with eight ports and zero of six with four ports under both N0 and N5. In N2 and N4 neither primary method qualifies a 50-robot team. D-rule nevertheless qualifies 80/600 and 79/600 robot exits, versus 0/600 and 2/600 for C9A-net. The fleet-to-port ratio alone is insufficient to reproduce the observed outcomes across geometries and fleet sizes. The data support comparisons at the sampled configurations.
+
+\textbf{Service and computational costs.} Under N0, the pooled P95 waiting time among served robots is 136 ticks for C9A-net and 70.5 for D-rule, with 173 and 405 unserved robot requests out of 1,176, respectively. Under N2, the original centralized controller serves none of the 1,176 requests, leaving P95 undefined. We retain the unserved counts so that early failure or omission cannot appear as short waiting time. The logged central response latency includes interprocess calls and planning. Local latency measures the policy call. Elapsed wall-times reflect parallel execution, and the central CPU total lacks full accounting of the solver subprocess. We use physical time for the primary makespan comparisons.
+
+\begin{table}[t]
+\caption{Learning in branch B. Mean $\Delta t$ is D-learn minus D-rule. Counts are out of 36 matched cases per profile.}
+\label{tab:learning}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Profile & Both & D only & L only & Neither & Mean $\Delta t$\\
+\midrule
+\LearningZero \LearningTwo \LearningFour \LearningFive
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ2: Learning within the decentralized controller}
+On the original nine-case holdout (Table~\ref{tab:small}), D-rule qualifies \HoldoutRule/9 teams and \HoldExitRule/90 individual exits. D-BC qualifies \HoldoutBC/9 teams and \HoldExitBC/90 exits. D-learn qualifies \HoldoutLearn/9 and \HoldExitLearn/90 exits. The two learned methods fail a common case where D-rule succeeds. On the six common successes D-BC and D-learn take \HoldDelayBC{} and \HoldDelayLearn{} additional ticks relative to D-rule.
+
+\begin{table}[t]
+\caption{Original small holdout, N0. Each policy has nine teams and 90 robot opportunities.}
+\label{tab:small}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Qualified teams & Qualified robot exits\\
+\midrule
+\SmallRule \SmallBC \SmallLearn
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the larger branch, D-learn gains between one and three teams per network profile (Table~\ref{tab:core}). Some gains come with regressions on individual fixtures. For example, in N2, four fixtures qualify only with D-learn and two only with D-rule. D-learn takes 7.57--15.00 additional ticks on average across profiles on the respective sets of joint successes (Table~\ref{tab:learning}). At 50 robots it qualifies one team in N2 and zero in the other profiles. The two branches differ in map families, release conditions, battery distributions and load. Their contrast describes two operating regimes.
+
+\subsection{Trace diagnosis: loss versus delay}
+\begin{table}[t]
+\caption{Three matched C9A-net replays on one 16-robot, four-port fixture. Uplinks are received/sent. Full counts complete same-tick reports. Applied includes empty batches.}
+\label{tab:trace}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Net & Job & Uplinks & Full & Applied & Solves & EXIT\\
+\midrule
+\TraceZero \TraceTwo \TraceFour
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{N2.} We reconstructed the packet schedule of all 36 locked N2 cases and checked their received and transmitted counts. Of \LostSent{} uplinks, \LostRecv{} arrived. Exactly \CompleteSets{} complete same-tick sets arrived, one in each of two cases sharing a link seed. In the replay of job 30 (Table~\ref{tab:trace}), the server takes its first logical step at network tick 171 and emits an empty batch. Neither case reaches a route search. Across all 36 N2 cases the solver-call count is zero. For illustration, if arrival events were independent at probability 0.7, the chance that all 17 sources report in one tick would be \(0.7^{17}\), about 0.23\%.
+
+\textbf{N4.} Across 36 N4 cases the solver is called \DelayCalls{} times, with zero recorded search timeouts. With three ticks upstream, three downstream and one world update before the next eligible sample, at most \(\lfloor240/7\rfloor=34\) one-step command batches fit. Let \(b_i\) be initial SoC and \(d_i\) the Manhattan distance from start to EXIT. For these fixtures a lower bound on the number of batches required for the team is
+\begin{equation}
+B_{\min}=\max_i\left[d_i+\left\lceil (90-b_i)/5 \right\rceil\right].
+\label{eq:bound}
+\end{equation}
+The bound ignores walls, detours, idle drain and shared resources. It uses the fact that a robot cannot gain charge while moving and can move one cell or gain up to five points in one batch. Recomputing (\ref{eq:bound}) from all 1,176 initial states yields \DelayLower--\DelayUpper{} required batches across the 36 fixtures. Even uninterrupted command delivery cannot fit that work under the frozen N4 command protocol. The replay also shows the concrete battery consequence. Robot 4 in job 33 moves 16 times, waits 184 ticks and depletes at tick 200 without docking. In the matched N0 replay that robot exits at tick 74 with 72.5\% SoC (Fig.~\ref{fig:replay}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/replay.png}
+\caption{SoC of robot 4 on the matched replay fixture from Table~\ref{tab:trace}. The trajectories end at EXIT (N0), the tick budget (N2), or depletion (N4).}
+\label{fig:replay}
+\end{figure}
+
+\section{Exploratory Protocol Ablation}
+\subsection{Controlled variants and development design}
+We hold world dynamics, Hungarian slot assignment and the EECBS configuration fixed. \textit{C9A-latest} replaces the same-tick snapshot with the newest report per source for the current completed epoch, all younger than eight ticks. Uplink acknowledgments are repeated. The server estimates idle energy from received samples. \textit{C9A-buffered} gives the receiver up to eight consecutive joint steps with an epoch and a validity window. The receiver checks state on admission and preflights each physical step against the simulator. A veto stops the run since the speculative controller replica would require resynchronization. \textit{C9A-buffered-charge} adds authorized gap charging. Docked robots can issue ordinary charge actions to the assigned target while waiting for a new plan, subject to the same per-tick charge cap. Releasing a port still requires a controller action.
+
+The factorial study uses 16/32 robots, four/eight ports, nominal/tight SoC, the four profiles, six methods and two development map families. It contains 384 runs including 24 pilot runs. The 32-robot cases are nested from 50-robot development fixtures. The seeds, inputs and episode budgets are matched across methods. Eight additional runs test four-step buffering on two nominal 16-robot/four-port fixtures. The main study uses an eight-step horizon fixed before its expansion. We do not adapt the frozen student or re-evaluate the confirmatory test for this ablation.
+
+\begin{table}[t]
+\caption{Development results. Each entry gives qualified teams out of 16 followed by qualified robot exits out of 384. H8 is C9A-buffered.}
+\label{tab:dev}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & N0 & N2 & N4 & N5\\
+\midrule
+\DevCentral \DevLatest \DevBuffered \DevCharging \DevRule \DevLearn
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Development pairs for buffered charging (C) versus D-rule (D). Mean time is D minus C on the joint successes.}
+\label{tab:devpair}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Profile & Both & C only & D only & Neither & Mean $\Delta t$\\
+\midrule
+\DevPairTwo \DevPairFour
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effects of telemetry, buffering, and local charging}
+Under N2, the latest-report variant restores \SolvesTwoLatest{} successful route solves and 77 qualified exits, while team completion stays at zero (Table~\ref{tab:dev}). Relative to the original snapshot protocol, the change includes acknowledgments, expiry rules and receiver-side admission. Its gain estimates that package of changes. With eight-step buffering, \DevTwoBuffered/16 teams qualify in N2. Adding charging between plans raises that result to \DevTwoCharging/16, with two additional qualified teams and no lost joint successes. Mean makespan improves by \ChargeGainTwo{} ticks over buffering alone on \ChargeMatchedTwo{} joint successes. Compared with buffered charging, D-rule qualifies half as many teams in N2 and finishes \DevFasterTwo{} ticks sooner on \DevJointTwo{} joint successes (Table~\ref{tab:devpair}).
+
+In N4, replacing one-step execution with buffering increases total applied physical steps from \AppliedFourCentral{} to \AppliedFourBuffered{} across the 16 matched cases. Both buffered variants qualify \DevFourBuffered/16 teams. With gap charging, the mean improvement over buffering on \ChargeMatchedFour{} joint successes is \ChargeGainFour{} ticks. On the two nominal sensitivity fixtures, H1, H4 and H8 qualify \HorizonOne/32, \HorizonFour/32 and \HorizonEight/32 individual exits. Only H8 qualifies either whole team there. On the full N4 development suite, D-rule qualifies \DevFourRule/16 teams and is \DevFasterFour{} ticks faster than buffered charging on \DevJointFour{} joint successes.
+
+The N4 buffer has a battery-timing failure mode. In six tight-energy fixtures per buffered variant an early-release command is vetoed. In job 230, robot 7 reports 11.28\% SoC at network tick 14. The plan starts at tick 20, when six idle ticks have reduced that value to 10.68\%. After two waits, one move and two charge actions its SoC is 19.98\%. The plan requests release at 20\% for physical state 26, so the receiver vetoes the step. The prediction starts from the sample time, while execution starts after the communication delay. We retain vetoes as failures in the table. The results include zero recorded physical violations across the 392 development runs.
+
+D-learn qualifies more individual exits than D-rule in each development profile. Its team counts match D-rule under N2 and N4 and are lower by one under N0 and N5. This development result provides a second example where more individual service does not raise all-team completion.
+
+\section{Discussion and Limitations}
+\textbf{Architecture and protocol.} The frozen central controller often completes more teams with nominal communication or temporary blackout, while the local controller can progress when persistent faults stall the original central loop. Improving the central communication path reverses the N2 ranking on development cases. N4 still presents an execution and energy problem for the buffered receiver. The replay suggests forecasting SoC to an agreed launch tick and replanning from acknowledged execution state after a veto. This separates a deployment issue from a path-search failure.
+
+\textbf{Internal validity.} Architecture comparisons combine routing, assignment, charging and information exposure. Protocol changes within the centralized family preserve the solver and physics, while changing the receiver's privileges and packet semantics. The simulator gives the buffered receiving bus atomic delivery and access to joint ground truth for veto. The server plans from delivered reports. A fleet with independent controllers and non-atomic links would need explicit coordination dependencies, a resynchronization mechanism and validation of stopping behavior. Simulated ticks omit wall-clock solver time from physical time, even though the planner has a real-time cutoff.
+
+\textbf{External and statistical validity.} The confirmation uses three independent map families and one placement and link seed per family. The ablation uses two reused development families, with nested geometry and fleet inputs. The larger counts reflect factorial coverage within those families. They do not provide independent map replications for each robot. The conclusions concern the tested impairment profiles and the implemented policies. A new held-out evaluation is needed to estimate the buffered protocol's performance on unfamiliar geometries and fault schedules. The discrete world, fixed batteries and simplified radio omit hardware dynamics, interference and charging hardware variation. Zero recorded physical violations is evidence from these simulations.
+
+\section{Conclusion}
+A centralized controller with a global assignment and path planner can lose service when its communication protocol blocks access to the planner or slows the execution clock. In our frozen benchmark those mechanisms explain the distinct N2 and N4 failures. Buffered plans and authorized local charging restore much of the centralized service on the development suite, with persistent delay still exposing tight-energy failure cases. Learning-based station selection changes decentralized queues and completion, with a measurable time cost and a negative small-holdout result. A useful fleet comparison should therefore report qualified teams, partial service and joint makespan together, and specify exactly how observations, commands and charge authorization move through the system.
+
+\section*{Reproducibility}
+The archived experimental package supplies frozen configurations and weights, a fixture manifest, per-run CSVs and replay traces. The paper source includes a verification script that regenerates its tables and load figure from the package.
+
+\section*{Acknowledgments}
+OpenAI Codex drafted and edited the Abstract and Sections I--VIII, generated Figs.~\ref{fig:load} and~\ref{fig:replay} from the archived benchmark CSVs, and wrote the script used to verify the numerical tables.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

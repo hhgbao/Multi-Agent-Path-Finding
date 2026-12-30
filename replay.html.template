@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay D-rule</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#172c43;font:16px/1.5 'Segoe UI',sans-serif}
+main{max-width:1100px;margin:auto;padding:25px}h1,h2{line-height:1.15;margin:0 0 12px}
+header{margin-bottom:22px}header p{margin:4px 0}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:16px}
+section{background:#fff;border:1px solid #d6e0eb;border-radius:14px;padding:18px}
+canvas{display:block;width:100%;height:auto;background:#f0f5fa;border-radius:8px;image-rendering:auto}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:13px 0}
+button,select{font:inherit;border:1px solid #adc1d6;border-radius:7px;padding:5px 11px;background:white;color:#163450;cursor:pointer}
+button:first-child{background:#075d75;color:white;border-color:#075d75}
+input[type=range]{width:100%;margin:0}.small{color:#44617d;font-size:14px}
+dl{display:grid;grid-template-columns:1fr 1.2fr;gap:5px 8px;margin:12px 0}dt{color:#43617d}dd{margin:0;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f9;padding:9px;border-radius:7px;font-size:13px;max-height:260px;overflow:auto}
+li{margin-bottom:5px}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:14px}}
+</style>
+<main>
+<header><p class="small">Mô phỏng sạc phi tập trung</p><h1 id="title">Replay D-rule</h1><p id="summary"></p></header>
+<div class="grid">
+<section>
+  <canvas id="board" aria-label="Bản đồ lưới, trạng thái trạm và vị trí robot"></canvas>
+  <p class="small">Xanh ngọc là cổng sạc. Cam là EXIT. Màu tối là tường. Robot hoàn thành rời khỏi lưới.</p>
+  <div class="controls">
+    <button id="play">Phát</button><button id="back">Lùi một tick</button><button id="next">Tiến một tick</button>
+    <label for="robot">Theo robot</label><select id="robot"></select>
+  </div>
+  <label id="tick" for="position"></label><input id="position" type="range" value="0" min="0" />
+</section>
+<section>
+  <h2>Quyết định và trạng thái</h2>
+  <dl id="state"></dl><ul id="events"></ul>
+  <details><summary>Điểm các trạm tại tick quyết định</summary><pre id="scores"></pre></details>
+</section>
+</div>
+</main>
+<script type="application/json" id="data">@@PAYLOAD@@</script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent);
+const get = id => document.getElementById(id);
+const rows = data.scenario.board.trim().split(/\r?\n/);
+const width = rows[0].length, height = rows.length;
+const canv = get("board"), ctx = canv.getContext("2d");
+const spacing = Math.min(54, Math.floor(720 / width));
+canv.width = spacing * width;
+canv.height = spacing * height;
+const ids = Object.keys(data.frames[0].state.robots);
+for (const id of ids) {
+  const item = document.createElement("option"); item.value = id; item.textContent = id;
+  get("robot").append(item);
+}
+get("title").textContent = data.label;
+get("summary").textContent = data.result.qualified_exits + "/" + data.result.robots +
+  " robot đạt chuẩn tại EXIT sau " + data.result.ticks + " tick";
+const slider = get("position"); slider.max = data.frames.length - 1;
+const palette = ["#076d91","#7041ab","#b24927","#3f7753","#973763","#146e70"];
+function paintTile(x,y,color) {
+  ctx.fillStyle = color; ctx.fillRect(x*spacing+1,y*spacing+1,spacing-2,spacing-2);
+}
+function label(x,y,text,color) {
+  ctx.fillStyle=color; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.font="bold " + Math.max(9,spacing/3) + "px sans-serif";
+  ctx.fillText(text,(x+.5)*spacing,(y+.5)*spacing);
+}
+function draw() {
+  const frame = data.frames[Number(slider.value)], id = get("robot").value, state = frame.state;
+  ctx.clearRect(0,0,canv.width,canv.height);
+  rows.forEach((r,y)=>[...r].forEach((cell,x)=>paintTile(x,y,cell==="#"?"#304358":"#e5edf5")));
+  data.scenario.stations.forEach(([x,y],sid)=>{
+    paintTile(x,y,state.online[sid]?"#a5ded4":"#c5cbd4"); label(x,y,"S"+sid,"#173a45");
+  });
+  const [ex,ey]=data.scenario.exit; paintTile(ex,ey,"#ffc87d"); label(ex,ey,"E","#603005");
+  for (const [index,key] of ids.entries()) {
+    const [[x,y],soc,phase] = state.robots[key];
+    if (phase==="completed") continue;
+    ctx.beginPath(); ctx.arc((x+.5)*spacing,(y+.5)*spacing,spacing*.33,0,Math.PI*2);
+    ctx.fillStyle=phase==="dead"?"#5c6370":palette[index % palette.length]; ctx.fill();
+    if (id===key) { ctx.strokeStyle="#0a182c"; ctx.lineWidth=3; ctx.stroke(); }
+    label(x,y,String(index),"#fff");
+  }
+  get("tick").textContent = "Quan sát ở tick " + frame.observed_tick + " → trạng thái sau tick " + state.tick;
+  const decision = frame.decisions[id], snapshot = state.robots[id], ownView = frame.views[id];
+  const proposed=frame.proposals?.[id], shield=frame.shield?.[id], recovery=frame.recovery?.[id];
+  const fields = [["Pin",snapshot[1].toFixed(1)+"%"],["Ô",snapshot[0].join(", ")],
+    ["Trạng thái vật lý",snapshot[2]],["Hành động",decision ? decision.action.service==="none" ?
+    decision.action.move:decision.action.service:"—"],["Trạm đích",decision?.target_station ?? "—"],
+    ["Lý do",decision?.reason ?? "—"],["Tin còn hiệu lực",ownView?.inbox.length ?? 0]];
+  if (proposed) fields.push(["Đề xuất trước chắn",proposed.action.service==="none" ? proposed.action.move : proposed.action.service]);
+  if (shield) fields.push(["Kiểm tra an toàn",shield.intervened ? shield.reason : shield.mode]);
+  if (recovery && recovery.event!=="monitor") fields.push(["Phục hồi",recovery.event]);
+  const detail = get("state"); detail.replaceChildren();
+  for (const [name,value] of fields) {
+    const term=document.createElement("dt"), desc=document.createElement("dd");
+    term.textContent=name; desc.textContent=value; detail.append(term,desc);
+  }
+  const events = get("events"); events.replaceChildren();
+  for (const event of data.lifecycle.filter(e=>e.robot===id && e.tick <= state.tick).slice(-5)) {
+    const li=document.createElement("li"); li.textContent="Tick "+event.tick+" · "+event.phase; events.append(li);
+  }
+  get("scores").textContent = decision?.assessments.length ? decision.assessments.map(s=>
+    "S"+s.station_id+" · "+s.steps+" bước · chờ "+s.wait_ticks+" tick · slack "+s.margin+
+    " · điểm "+s.score).join("\n") : "Robot chưa đánh giá trạm ở tick này.";
+}
+function jump(delta) {
+  slider.value = Math.min(Number(slider.max),Math.max(0,Number(slider.value)+delta)); draw();
+}
+get("back").onclick=()=>jump(-1); get("next").onclick=()=>jump(1);
+slider.oninput=draw; get("robot").onchange=draw;
+let timer = null;
+function stop() { clearInterval(timer); timer=null; get("play").textContent="Phát"; }
+get("play").onclick=()=>{
+  if (timer!==null) { stop(); return; }
+  if (Number(slider.value)===Number(slider.max)) slider.value=0;
+  get("play").textContent="Tạm dừng";
+  timer=setInterval(()=>{ if (Number(slider.value)===Number(slider.max)) stop(); else jump(1); },180);
+  draw();
+};
+draw();
+</script>

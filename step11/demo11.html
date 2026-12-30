@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ba đường truyền · C9A-net</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f7;color:#122c42;font:16px/1.45 "Segoe UI",sans-serif}main{width:min(1470px,96%);margin:2rem auto}h1{font-size:clamp(24px,3.3vw,45px);margin:0 0 8px;letter-spacing:-.035em}p{margin:6px 0 16px}small,label{font-weight:650;color:#476178}button,select{font:inherit;cursor:pointer;border:1px solid #bdcdd7;padding:7px 12px;border-radius:9px;background:white;color:#122c42}button:hover,button:focus{background:#e2effb}#go{background:#175e9c;color:white;min-width:95px}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#seek{flex:1;min-width:160px;accent-color:#185e9c}#panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}article,.tool{border-radius:15px;background:white;padding:16px;border:1px solid #d8e3ea}article{border-top:5px solid var(--color)}h2{font-size:20px;margin:0 0 10px;color:var(--color)}canvas{width:100%;background:#eff4f7;border-radius:8px}strong{font-variant-numeric:tabular-nums}#time{min-width:132px}dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0;font-size:15px}dd{margin:0;text-align:right;font-weight:bold}aside{font-weight:600;min-height:3em}.note{background:#dbeaf5;padding:14px;border-radius:8px;margin-top:16px}footer{color:#476178}code{overflow-wrap:anywhere} @media(max-width:900px){#panels{grid-template-columns:1fr}main{width:94%}}
+</style>
+<main><small>REPLAY BƯỚC 11 &nbsp; / &nbsp; C9A-NET &nbsp; / &nbsp; 16 ROBOT · 4 CỔNG</small>
+<h1>Cùng một đội robot, ba điều kiện liên lạc</h1>
+<p>Ca <code>b10-102601-16-4-nominal</code> · Seed mạng 121601 · Dữ liệu đã ghi. Mỗi khung là trạng thái sau khi cập nhật.</p>
+<section class="tool"><div class="bar"><button id="go">Phát</button><button id="step">+1 tick</button><input id="seek" aria-label="Tick vật lý" type="range" min="1" max="240" value="35"><strong id="time"></strong><label for="robot">Theo robot</label><select id="robot"></select></div>
+<div class="bar" style="margin-top:14px"><small>Mốc thuyết trình</small><button data-t="5">5 · N0 bắt đầu đi</button><button data-t="35">35 · N4 bắt đầu đi</button><button data-t="74">74 · Robot 4 ra EXIT</button><button data-t="172">172 · N2 đủ báo cáo</button><button data-t="200">200 · N4 cạn pin</button><button data-t="240">240 · Kết thúc</button></div>
+<div id="note" class="note" aria-live="polite"></div></section><div id="panels"></div>
+<footer>Ô xanh lá là cổng sạc, ô vàng là EXIT. Viền đen đánh dấu robot đang theo dõi. Khung của ca đã dừng giữ nguyên trạng thái cuối. Lô có hành động chứa ít nhất một di chuyển hoặc thao tác dịch vụ. Tổng số lần gọi solver tính cho cả ca.</footer></main>
+<script>
+const data=/*DATA*/;
+const el=k=>document.getElementById(k), seek=el("seek"), robot=el("robot");
+const profiles={N0:["Mạng lý tưởng","#007767"],N2:["Mất 30% gói","#185e9c"],N4:["Trễ 3 tick mỗi chiều","#b7470b"]};
+const notes={5:"N0 thực hiện lô đầu tiên có chuyển động. Bốn lô trước đó chưa có hành động.",35:"N4 thực hiện lô thứ 5. Quan sát tại 28, nhận đủ tại 31, phát tại 31, áp tại 34 và cập nhật trạng thái 35.",74:"Ở N0, robot 4 đã ra EXIT với 72,5% pin. So sánh pin của cùng robot ở N2 và N4.",172:"N2 nhận đủ 17 gói duy nhất ở tick mạng 171. Lô số 1 không có di chuyển hay dịch vụ. Bộ tìm đường chưa được gọi.",200:"Ở N4, robot 4 cạn pin sau 16 lần di chuyển và 184 lần chờ. Cả đội dừng.",240:"Kết quả của riêng ca này là 16/16 robot ở N0, 0/16 ở N2 và 0/16 ở N4. Toàn bộ 36 ca N4 vẫn có 11 robot ra EXIT đủ pin."};
+const status={active:"Đang hoạt động",charging:"Đang sạc",dead:"Cạn pin",completed:"Đã ra EXIT"};
+robot.innerHTML=Array.from({length:16},(_,i)=>'<option value="'+i+'">vehicle_'+i+'</option>').join("");robot.value=4;
+for (const [k,[name,color]] of Object.entries(profiles))el("panels").insertAdjacentHTML("beforeend",'<article style="--color:'+color+'"><h2>'+k+' · '+name+' &nbsp; #'+data.nets[k][0]+'</h2><canvas width="1000" height="680" id="c'+k+'" aria-label="Bản đồ '+k+'"></canvas><aside id="a'+k+'"></aside><dl id="d'+k+'"></dl></article>');
+function show(t){
+ seek.value=t;el("time").textContent="Tick "+t+" / 240";el("note").textContent=notes[t]||"Ở trạng thái "+t+", số gói hiển thị ứng với tick mạng "+(t-1)+" của ca đang chạy. Lô đã áp và số EXIT được cộng dồn.";
+ for(const [k,[job,calls,F]] of Object.entries(data.nets)){
+ const n=Math.min(t,F.length),[R,inbox,batches,active,exits,id,moves,services]=F[n-1],i=+robot.value,c=el("c"+k).getContext("2d");
+ function cell(x,y,color){c.fillStyle=color;c.fillRect(x*40+1,y*40+1,38,38)}
+ data.board.forEach((row,y)=>[...row].forEach((s,x)=>cell(x,y,s=="#"?"#425c70":"#fdfefe")));
+ data.stations.forEach(([x,y])=>cell(x,y,"#72d2af"));cell(...data.exit,"#ffd25d");
+ for(let j=0;j<16;j++){const [x,y,b,s]=R[j];if(s=="completed")continue;c.beginPath();c.arc(x*40+20,y*40+20,17,0,2*Math.PI);c.fillStyle=s=="dead"?"#be1e39":profiles[k][1];c.fill();if(i==j){c.lineWidth=5;c.strokeStyle="#081f33";c.stroke()}c.font="bold 20px Arial";c.textAlign="center";c.fillStyle="white";c.fillText(j,x*40+20,y*40+27)}
+ el("a"+k).textContent="Tick "+n+(n==F.length?" · Đã dừng":"")+" · Robot "+i+" · "+R[i][2].toFixed(2)+"% · "+status[R[i][3]];
+ el("d"+k).innerHTML=[["Gói lên tại bước này",inbox+" / 17"],["Lô áp tại bước này",id?"#"+id:"—"],["Di chuyển / dịch vụ",moves+" / "+services],["Tổng lô áp / có hành động",batches+" / "+active],["Đã ra EXIT",exits+" / 16"],["Gọi solver cả ca",calls]].map(([a,b])=>"<dt>"+a+"</dt><dd>"+b+"</dd>").join("");
+ }}
+let timer=null;function pause(){clearInterval(timer);timer=null;el("go").textContent="Phát"}
+el("go").onclick=()=>{if(timer)return pause();if(+seek.value>=240)show(1);el("go").textContent="Dừng";timer=setInterval(()=>{show(+seek.value+1);if(+seek.value>=240)pause()},230)};
+el("step").onclick=()=>{pause();show(Math.min(+seek.value+1,240))};document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{pause();robot.value=4;show(+b.dataset.t)});
+seek.oninput=()=>{pause();show(+seek.value)};robot.onchange=()=>show(+seek.value);show(35);
+</script></html>

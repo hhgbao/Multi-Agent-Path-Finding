@@ -1,0 +1,48 @@
+[
+  {
+    "outcome": "success",
+    "ticks": 33,
+    "dead": 0,
+    "safety": {},
+    "qualified_completion": 1,
+    "solver_calls": 4,
+    "solver_timeouts": 1,
+    "solver_failures": 1,
+    "elapsed_s": 0.35336130000359844,
+    "case_id": "development-s101-first-search-timeout",
+    "robots": 1,
+    "energy": "theoretical",
+    "split": "qa_only",
+    "short_sessions": 0,
+    "full_sessions": 1,
+    "recorded_rows": 1,
+    "class_counts": {
+      "select_station": 1,
+      "defer": 0
+    },
+    "used_in_training": false
+  },
+  {
+    "outcome": "battery_failure",
+    "ticks": 8,
+    "dead": 1,
+    "safety": {},
+    "qualified_completion": 0,
+    "solver_calls": 0,
+    "solver_timeouts": 0,
+    "solver_failures": 0,
+    "elapsed_s": 0.003195099998265505,
+    "case_id": "development-s101-insufficient-energy",
+    "robots": 1,
+    "energy": "infeasible",
+    "split": "qa_only",
+    "short_sessions": 0,
+    "full_sessions": 0,
+    "recorded_rows": 7,
+    "class_counts": {
+      "select_station": 0,
+      "defer": 7
+    },
+    "used_in_training": false
+  }
+]

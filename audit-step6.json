@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "episodes": 60,
+  "samples": {
+    "train": 593,
+    "validation": 130,
+    "test": 126
+  },
+  "zero_row_cases": [],
+  "geometric_partition_overlap": 0,
+  "noncausal_rows": 0,
+  "unexpected_feature_rows": 0
+}

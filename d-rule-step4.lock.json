@@ -1,0 +1,33 @@
+{
+  "version": "D-rule-step4",
+  "base_archive_sha256": "5dac321ee04727d83cbc53088302deba0b017613a991d9da66bead8aa3d129f0",
+  "policy": "charging_rule",
+  "network_seed": 7,
+  "energy_units": "percentage points of SoC",
+  "student_interface": "ChargingRule.station_priority(view, assessment)",
+  "sha256": {
+    "centralized.lock.json": "daecc04d4b7db9938d92fc0ac6ba4e70499f55281fa624355414043bdc1b0eed",
+    "local_sim/__init__.py": "8c77bcd31544602e191e337d02f55f0b12eafc11dde33de96880216b7b7df79c",
+    "local_sim/charging_rule.py": "80dec9962907bfcd5a138c739ab18ecc775e3ec66e358fc1dcedb96a7ba6c781",
+    "local_sim/contracts.py": "315e2045bf4e6cb2c01fa530daf3e562c39bfc6936ef7ef48df7b1988b03635f",
+    "local_sim/lifecycle.py": "f6aca25ece74c4ebd65248a86f87f5d06b9d591be515a28dbe5e57ab6b3628f0",
+    "local_sim/navigation.py": "535c69846333cf34c9573ad3ce2eab0f6f7201aae248ad8f2b36372368100953",
+    "local_sim/network.py": "4ec2bea9a7611a9f35097af9895ca9a30c0ef0db1ff99eafeb8c2bea0c2cf86d",
+    "local_sim/network_adapter.py": "e533a646bd936e2409b165dcc37ebf52435bc1dd77cf5fdda8a2e9a52aeaa79f",
+    "local_sim/policy.py": "11a41eb18d88c55a189df1335d5bbc71e21c3c4fff08fd8a4a7ff1cbc1213fa2",
+    "local_sim/radio.py": "dfa63c4ba3d3fbe6eb570dae70692aefb59d33cd1ca67cf0b40443b5833f0a69",
+    "local_sim/runtime.py": "3a6a8e178ede97f594b54fd53d3feeeed9f6788e5e2f50d235a5c6fc38c0a1b7",
+    "local_sim/scenarios.py": "699348bb7d8316f4ca3a74aacc94118148751ebf8a70962c61ea66e6d477a0cb",
+    "local_sim/sensing.py": "6e5b76b9d9aac9c1d3d878f9e37d8088494bec7ee2a0fb9ddaf15ef30b6c80f9",
+    "local_sim/service_forecast.py": "796494e1b16f7f81d654de2e9fea24061d231780b6b7e7cac11bd816f734188d",
+    "local_sim/wire.py": "613f58a6c789f2c03b81143307d35a0456e16dfa9304d22e05bdf95d4fed72ac",
+    "local_sim/worker.py": "214912330b8e765836f1bc61d478011002203d57b1d196cf4d9f448a81f436e4",
+    "run_decentralized.py": "280fe8ab905c14962cae7ecb49a8fdc24454605cb4bb245cea6df789469b1b49",
+    "shared_sim/__init__.py": "c93c0bf4106c89785d38fc3c5adc41bb7a54469190abecf00f6e937ed53f8e0f",
+    "shared_sim/configuration.py": "7b19f628e07c2422eb90b3002285dd8ce1b16169b08fe8dfefb9429134124e1a",
+    "shared_sim/physics.py": "8c5900bc6d17f11ddcd9986590358c6250a64ee67efacc296b5fb40b1e162a3b",
+    "shared_sim/world.py": "deae9bd55c2647950ab3e99cb52ea1450d5e411571018fcc8837052eb9b3d18c",
+    "run_acceptance.py": "493137bb5e86a3e63d9668bd05af8938c13b384ca7e6f30937ac89d2eec69821",
+    "replay.html.template": "c5c287b47ef3cce8d51dfcda86e8f84a73e168749dd089c215ae43b820cef05c"
+  }
+}

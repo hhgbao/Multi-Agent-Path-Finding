@@ -1,0 +1,5 @@
+# Dependencies for the Centralized headless runner and parity.
+# The World demo and its tests use only the Python standard library.
+mesa==2.4.0
+numpy>=1.24,<3
+scipy>=1.10,<2

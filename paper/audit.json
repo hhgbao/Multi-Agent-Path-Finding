@@ -1,0 +1,34 @@
+{
+  "source": "C9A-Step12-Ablation-Windows.zip",
+  "sha256": "d3c42230ca0f6ee8747abeb7bbbab63e743e0290e272d94e7a16e72163a3f4dc",
+  "inherited_files": 1923,
+  "files": {
+    "evidence-step10/report/runs.csv": "b1cb36b60a1ffc5a22bf9cd21c6f4bee7b31667589a5b766b147912ce1f64b3c",
+    "study12/report/runs.csv": "494637d3dbeae1a743cf4777e0bb06fb862d4b6423389ca201b5654fbc951bd8",
+    "evidence-step10/report/coverage.json": "37718ce8e9ecdf470378f529cee3b4beadca2973e7e2ce05ced4b440c85feaef",
+    "study12/report/coverage.json": "1f5abc0412a4bbb98f311470aa68a3569e883a26cf2c7f1154ed21f1f964b4ec",
+    "evidence-step10/report/summary.csv": "a4373e5748e247fd6e00c1dcaa5bf58c52dc7c6f111ade1b369668e62ddf4819",
+    "evidence-step10/report/cells.csv": "14ae49b5f5f55f2a9ac4292ac83012f0f8bfd195c37b1b99b57c7fd81a950932",
+    "study12/report/ablation.csv": "28cd912ab1f9081ba6540875087dc86e7a46b568d8043b3af2bc03c408174ae2",
+    "evidence-step10/report/paired.csv": "48219a70c09a027ae6f4c28e496f5abc82a7e7ff5abf658dc24f2e22a956c42c",
+    "study12/report/paired.csv": "bfbbc69b59e4dd60efb2598c7d99107a4fdbe14b066574cfa8e5eb4ab51e763d",
+    "evidence-step11/traces/n2_link_audit.csv": "791833dc9c1c8f8d799a5c89d23a4a91475a1381cce4492c31b93af1c7b8e44a",
+    "evidence-step11/traces/summary.csv": "08425b6c73c00476b77f8241296b3a61d91da52dbaa221260b932f38a4151e83",
+    "evidence-step11/audit/N4_bounds.csv": "13f61d3a39a5b065dc001991a0d97e4a4cefa7708c22e474509aa96cf61d2651",
+    "evidence-step11/audit/N4_robots.csv": "3bace86a072db925ceaa46f5d3a147a89ab80c1701a5bef91fde50f743a75fee",
+    "study12/report/horizons.csv": "6ccb26ebcc12068d510b1c67ae451a6ad918f853e92eb8a88ff9a50587b47499",
+    "study12/replays/0230.json.gz": "226403d8032c7b29426d18e27ef64f5ee6b616cc241988ff3d31ae34b0fdd910",
+    "evidence-step11/traces/vehicle_4.csv": "665eddda14b46d7d0651c822320006082785bdaa8df1179e4de72af9efc60cb6"
+  },
+  "confirmatory": 462,
+  "development": 392,
+  "macros": 99,
+  "checks": [
+    "raw vs summary, cells and ablation",
+    "paired outcomes and means",
+    "qualification",
+    "coverage",
+    "36 N4 bounds and N2 solver audit",
+    "figure counts"
+  ]
+}

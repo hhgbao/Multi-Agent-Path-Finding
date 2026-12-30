@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="838" viewBox="0 0 1200 838" role="img">
+<title>Paired ablations on the same 16 fixtures per profile</title><desc>Orange counts cases unique to the left method. Teal counts cases unique to the right method.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="29" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="31" font-weight="700" text-anchor="start" dominant-baseline="central">Paired ablations on the same 16 fixtures per profile</text>
+<text x="20" y="66" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" dominant-baseline="central">Orange counts cases unique to the left method. Teal counts cases unique to the right method.</text>
+<text x="24" y="114" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Left to right</text>
+<text x="348" y="114" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Net</text>
+<text x="474" y="114" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Both</text>
+<text x="577" y="114" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Left only</text>
+<text x="716" y="114" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Right only</text>
+<text x="877" y="114" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Neither</text>
+<text x="1041" y="114" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Δ ticks</text>
+<rect x="12" y="133" width="1175" height="122" fill="#EDF2F5"/>
+<text x="24" y="170" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">C9A-net</text>
+<text x="24" y="208" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">→ Latest · H1</text>
+<text x="348" y="149" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N0</text>
+<text x="498" y="149" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">14</text>
+<text x="615" y="149" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="149" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="149" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="149" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+0.00</text>
+<text x="348" y="178" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N2</text>
+<text x="498" y="178" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="615" y="178" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="178" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="178" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">16</text>
+<text x="1132" y="178" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">—</text>
+<text x="348" y="207" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N4</text>
+<text x="498" y="207" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="615" y="207" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="207" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="207" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">16</text>
+<text x="1132" y="207" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">—</text>
+<text x="348" y="236" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N5</text>
+<text x="498" y="236" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">14</text>
+<text x="615" y="236" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="236" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="236" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="236" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+0.00</text>
+<text x="24" y="297" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">Latest · H1</text>
+<text x="24" y="335" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">→ Buffered · H8</text>
+<text x="348" y="276" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N0</text>
+<text x="498" y="276" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">14</text>
+<text x="615" y="276" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="276" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="276" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="276" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+0.00</text>
+<text x="348" y="305" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N2</text>
+<text x="498" y="305" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="615" y="305" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="305" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">12</text>
+<text x="909" y="305" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
+<text x="1132" y="305" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">—</text>
+<text x="348" y="334" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N4</text>
+<text x="498" y="334" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="615" y="334" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="334" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="909" y="334" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">9</text>
+<text x="1132" y="334" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">—</text>
+<text x="348" y="363" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N5</text>
+<text x="498" y="363" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">14</text>
+<text x="615" y="363" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="363" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="363" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="363" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">-2.07</text>
+<rect x="12" y="387" width="1175" height="122" fill="#EDF2F5"/>
+<text x="24" y="424" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">Buffered · H8</text>
+<text x="24" y="462" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">→ H8 + local charge</text>
+<text x="348" y="403" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N0</text>
+<text x="498" y="403" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">14</text>
+<text x="615" y="403" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="403" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="403" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="403" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+0.00</text>
+<text x="348" y="432" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N2</text>
+<text x="498" y="432" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">12</text>
+<text x="615" y="432" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="432" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="909" y="432" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="432" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">-16.33</text>
+<text x="348" y="461" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N4</text>
+<text x="498" y="461" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="615" y="461" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="461" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="461" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">9</text>
+<text x="1132" y="461" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">-6.57</text>
+<text x="348" y="490" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N5</text>
+<text x="498" y="490" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">14</text>
+<text x="615" y="490" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="490" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="490" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="490" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">-4.57</text>
+<text x="24" y="551" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">H8 + local charge</text>
+<text x="24" y="589" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">→ D-rule</text>
+<text x="348" y="530" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N0</text>
+<text x="498" y="530" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="615" y="530" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="767" y="530" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="530" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="530" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+14.38</text>
+<text x="348" y="559" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N2</text>
+<text x="498" y="559" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="615" y="559" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="767" y="559" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="559" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="559" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">-2.00</text>
+<text x="348" y="588" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N4</text>
+<text x="498" y="588" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="615" y="588" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="767" y="588" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="909" y="588" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="1132" y="588" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">-41.00</text>
+<text x="348" y="617" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N5</text>
+<text x="498" y="617" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="615" y="617" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="767" y="617" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="617" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="1132" y="617" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+3.50</text>
+<rect x="12" y="641" width="1175" height="122" fill="#EDF2F5"/>
+<text x="24" y="678" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">D-rule</text>
+<text x="24" y="716" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="central">→ D-learn</text>
+<text x="348" y="657" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N0</text>
+<text x="498" y="657" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="615" y="657" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="767" y="657" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="657" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="1132" y="657" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+15.43</text>
+<text x="348" y="686" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N2</text>
+<text x="498" y="686" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="615" y="686" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="767" y="686" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="909" y="686" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="1132" y="686" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+12.00</text>
+<text x="348" y="715" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N4</text>
+<text x="498" y="715" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="615" y="715" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="767" y="715" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="715" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="1132" y="715" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+12.25</text>
+<text x="348" y="744" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="central">N5</text>
+<text x="498" y="744" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="615" y="744" fill="#AA480D" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="767" y="744" fill="#007767" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">0</text>
+<text x="909" y="744" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<text x="1132" y="744" fill="#122C42" font-family="Arial,Liberation Sans,sans-serif" font-size="21" font-weight="700" text-anchor="end" dominant-baseline="central">+16.29</text>
+<text x="20" y="803" fill="#425C70" font-family="Arial,Liberation Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">Δ ticks is mean right minus left on joint successes only. A dash means there were no joint successes.</text>
+</svg>

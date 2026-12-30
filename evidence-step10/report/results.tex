@@ -1,0 +1,256 @@
+% Step 11. Frozen results are preserved in C9A-Step10-Confirmatory-Windows.zip.
+\ifdefined\StepElevenEmbedded\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,headheight=14pt,headsep=8pt,includeheadfoot]{geometry}
+\usepackage{amsmath,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{navy}{HTML}{122C42}
+\definecolor{ocean}{HTML}{185E9C}
+\definecolor{mint}{HTML}{007767}
+\definecolor{fog}{HTML}{EDF3F7}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{navy}\textbf{MULTI-ROBOT CHARGING}\quad Fleet load and communication}
+\fancyhead[R]{\sffamily\small\color{ocean}Results \enspace / \enspace Step 11}
+\fancyfoot[L]{\sffamily\footnotesize\color{navy}C9A-net \enspace / \enspace D-rule \enspace / \enspace D-learn}
+\fancyfoot[R]{\sffamily\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{1.7em}
+\begin{document}
+\color{navy}
+\fi
+\newcommand{\stepPage}{\ifdefined\StepElevenEmbedded\else\clearpage\fi}
+\newcommand{\stepHeading}[2]{\par{\sffamily\bfseries\color{ocean}\small #1\par}\vspace{2pt}{\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\stepLead}[1]{\par\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\color{navy}#1}}\par\endgroup}
+\newcommand{\stepSource}[1]{{\par\footnotesize\sffamily\color{mint}#1\par}}
+\newcommand{\stepTable}[2]{\par\refstepcounter{table}\label{#1}{\small\sffamily\textbf{Table \thetable.} #2\par}\vspace{-4pt}}
+\newcommand{\stepArt}[4]{\par\begingroup\centering\includegraphics[width=#2\linewidth]{fig11/#1.png}\par\endgroup\vspace{-3pt}{\small\sffamily\textbf{Figure #3.} #4\par}}
+\newcommand{\stepBlock}[1]{\par\smallskip{\sffamily\large\bfseries\color{ocean}#1\par}\nobreak}
+\newcommand{\stepFile}[1]{\texttt{\detokenize{#1}}}
+\section{Results}
+\stepHeading{RQ1 \quad ARCHITECTURE AND COMMUNICATION}{Which system completed more teams?}
+\stepLead{\textbf{The ranking changed with the failure mode.} C9A-net completed more teams with nominal communication and during a temporary outage. D-rule led under persistent packet loss and delay, completing one quarter of the teams in each condition.}
+
+All 462 registered runs returned results with no logged physical safety violations. Branch B supplies 432 runs. Each method faced the same 36 fixtures per network profile. Branch A supplies 27 smaller holdout runs. Three separate C9A-ideal references completed 3/3 teams under direct observation. Pilot observations are excluded.
+
+A team qualifies if all robots reach EXIT with at least 50\% charge within 240 physical ticks, with no depletion or safety violation. The qualified team success rate (QTSR) counts each fixture once. Qualified EXIT counts individual robots, including those in failed teams. C denotes C9A-net, D denotes D-rule and L denotes D-learn.
+
+\stepTable{tab:step10-architecture}{Branch B. Teams out of 36 and qualified exits out of 1,176 per method. Differences are in percentage points (pp).}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Teams} & \multicolumn{2}{c}{Qualified EXIT} & $\Delta$ & $R_C$ & $R_D$\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Profile & Impairment & C & D & C & D & D$-$C & & \\
+\midrule
+N0 & Nominal & 25 & 7 & 795 & 330 & $-50.00$ & 0 & 0\\
+N2 & 30\% loss & 0 & 9 & 0 & 343 & $+25.00$ & 69.44 & $-5.56$\\
+N4 & 3 ticks per link & 0 & 9 & 11 & 340 & $+25.00$ & 69.44 & $-5.56$\\
+N5 & Outage 30--49 & 23 & 6 & 745 & 358 & $-47.22$ & 5.56 & 2.78\\
+\bottomrule
+\end{tabular*}\par}
+For profile $p$, $\Delta=100(Q_D(p)-Q_C(p))$ and $R_X=100(Q_X(\mathrm{N0})-Q_X(p))$, where $Q$ is QTSR as a fraction. Negative $R$ means more successes than at baseline. The two extra D-rule successes in each of N2 and N4 do not establish a benefit from network errors. Under N5, D-rule lost fewer points from a much lower baseline.
+
+\stepBlock{RQ1 \quad How much time did joint successes cost?}
+\stepTable{tab:pair}{All four paired outcomes. Mean makespan difference is D-rule minus C9A-net in physical ticks, restricted to joint successes.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Profile & Pairs & Both & C only & D only & Neither & Mean $\Delta t$\\
+\midrule
+N0 & 36 & 7 & 18 & 0 & 11 & $+18.71$\\
+N2 & 36 & 0 & 0 & 9 & 27 & undefined\\
+N4 & 36 & 0 & 0 & 9 & 27 & undefined\\
+N5 & 36 & 6 & 17 & 0 & 13 & $-3.17$\\
+\bottomrule
+\end{tabular*}\par}
+All six N5 joint successes involved 16 robots. D-rule finished earlier in three and later in three. The differences were $-10,+9,+3,-9,-18,+6$ ticks, giving $-19/6$. This mean omits 17 further successes unique to C9A-net. Within C9A-net, N5 added 22.13 ticks on the 23 fixtures completed under both N0 and N5.
+\stepSource{Evidence \quad summary.csv, paired.csv, network\_deltas.csv and audit/N5\_joint.csv.}
+
+\stepPage
+\stepHeading{RQ1 \quad LOAD AND CAPACITY}{Where did the ranking change?}
+\stepArt{fig09_heatmap}{0.94}{9}{Every cell is descriptive ($\dagger$). Blue favors C9A-net and orange favors D-rule. Each cell pools two battery classes from the same three families. A zero can mean both systems failed every case.}
+
+\stepTable{tab:load}{Successful teams by fleet, ports and energy. Each entry gives C / D / L counts, each out of three map families. Nominal and tight use matched starts.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlcccc@{}}
+\toprule
+Robots & Ports & Battery & N0 & N2 & N4 & N5\\
+\midrule
+16 & 4 & Nominal & 3 / 2 / 3 & 0 / 2 / 3 & 0 / 2 / 3 & 3 / 3 / 3\\
+16 & 4 & Tight & 3 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 2 / 0 / 0\\
+16 & 8 & Nominal & 3 / 3 / 3 & 0 / 3 / 3 & 0 / 3 / 3 & 3 / 2 / 3\\
+16 & 8 & Tight & 3 / 1 / 2 & 0 / 1 / 2 & 0 / 2 / 2 & 3 / 1 / 1\\
+\midrule
+32 & 4 & Nominal & 3 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 2 / 0 / 0\\
+32 & 4 & Tight & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0\\
+32 & 8 & Nominal & 3 / 1 / 2 & 0 / 3 / 2 & 0 / 2 / 2 & 3 / 0 / 2\\
+32 & 8 & Tight & 3 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 3 / 0 / 0\\
+\midrule
+50 & 4 & Nominal & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0\\
+50 & 4 & Tight & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0\\
+50 & 8 & Nominal & 3 / 0 / 0 & 0 / 0 / 1 & 0 / 0 / 0 & 3 / 0 / 0\\
+50 & 8 & Tight & 1 / 0 / 0 & 0 / 0 / 0 & 0 / 0 / 0 & 1 / 0 / 0\\
+\bottomrule
+\end{tabular*}\par}
+At 50 robots, C9A-net completed 0/6 teams with four ports and 4/6 with eight in both N0 and N5. Under N2 and N4, C and D both completed 0/12 at this load. Yet D qualified 80/600 and 79/600 robots respectively, versus 0/600 and 2/600 for C. The tie in team success hides a difference in partial service.
+
+At equal load per port, the 16/4 and 32/8 settings still differed. Under N5, D completed 3/6 and 0/6 respectively. Fleet size and port count therefore remain separate reporting dimensions.
+\stepSource{Evidence \quad cells.csv and paired.csv, checked against tables/cells.csv and tables/load\_ports.csv.}
+
+\stepPage
+\stepHeading{POST HOC DIAGNOSIS \quad MATCHED REPLAYS}{Loss prevented planning. Delay limited execution.}
+All three replays use \stepFile{b10-102601-16-4-nominal}, network seed 121601. At network tick $t$ the system reads the current state and applies a delivered command. Its effect appears in physical state $t+1$.
+
+\stepTable{tab:telemetry}{First batch times give observation / full receipt / send / application. Full counts complete arrivals. Used counts controller updates. Active batches contain a move or service.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrl@{}}
+\toprule
+Job & Net & Uplinks received & Full & Used & Applied & Active & Solves & First batch\\
+\midrule
+27 & N0 & 1,819/1,819 & 107 & 107 & 107 & 103 & 48 & 0/0/0/0\\
+30 & N2 & 2,819/4,080 & 1 & 1 & 1 & 0 & 0 & 171/171/171/171\\
+33 & N4 & 3,349/3,400 & 197 & 29 & 28 & 24 & 11 & 0/3/3/6\\
+\bottomrule
+\end{tabular*}\par}
+\textbf{N2.} The controller needs a report from every robot and one aggregate station packet with a common timestamp. In job 30, 2,649 robot reports and 170 station reports yielded just one full set. The first logical step had no route targets when routing ran, before dispatch. The sole batch contained no moves or services. The episode ended at tick 240.
+
+Reconstructing 5,570 ticks from the 36 seeded link schedules and checking logged totals yielded 130,350 of 187,190 uplinks. In 34 cases no set was complete. Jobs 30 and 54 shared a link seed and each had one empty batch at tick 171. There were zero solver calls across N2. Depletion ended 22 cases and 14 reached the tick limit.
+
+\textbf{N4.} The server waits for the current batch to take effect before accepting a fresh observation. In job 33, the first moving batch followed $28\to31\to31\to34$, changing state 35 instead of state 5 in N0. The 51 uplinks still in flight when the run stopped account for the shortfall in received packets. Across N4, 322 route solves produced zero recorded search timeouts. Seven cases yielded 11 qualified exits. Depletion ended 34 cases and the tick limit ended two.
+
+\stepArt{fig10_replay}{0.85}{10}{In job 33, robot 4 started at 26.39\%, moved 16 times and waited 184 ticks without docking. Its charge fell from 0.09\% to zero at tick 200. In job 27 it exited at tick 74.}
+
+\textbf{Search timeouts are separate.} Job 159 (N0) recorded one search timeout in 156 calls and still qualified at tick 195. Neither N2 nor N4 recorded such a timeout.
+\stepSource{Evidence \quad traces/summary.csv, batches.csv, vehicle\_4.csv, n2\_link\_audit.csv and runs.csv.}
+
+\stepPage
+\stepHeading{RQ2 \quad LEARNED STATION SELECTION}{What did imitation learning add?}
+\stepLead{On the small holdout, D-rule qualified one more team than either learned policy. In the larger matrix, D-learn qualified one to three additional teams per profile on balance. Its mean makespan was longer in each set of joint successes.}
+
+\stepBlock{Branch A \quad Original holdout with 6, 10 and 14 robots}
+\stepTable{tab:small}{Nine matched N0 cases per method. Time differences use the listed policy minus D-rule. For the reference row no comparison is needed.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & QTSR & Qualified EXIT & Unserved & Both & Mean $\Delta t$\\
+\midrule
+D-rule & 7/9 & 74/90 & 3/90 & --- & ---\\
+D-BC & 6/9 & 72/90 & 6/90 & 6 & $+3.33$\\
+D-learn & 6/9 & 71/90 & 6/90 & 6 & $+1.17$\\
+\bottomrule
+\end{tabular*}\par}
+Only \stepFile{s6-f01-n10} changed team qualification between D-rule and either learned policy. D-rule succeeded there, while each student qualified four of ten robots (jobs 3--5). The two students succeeded on the same six fixtures. On those six, D-learn was 2.17 ticks faster on average than D-BC.
+
+\stepBlock{Branch B \quad New families with 16, 32 and 50 robots}
+\stepTable{tab:large}{D-learn (L) versus D-rule (D). Each profile includes 36 paired cases. Each EXIT count is out of 1,176. The last column gives L minus D in ticks on joint successes.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Teams} & \multicolumn{2}{c}{Qualified EXIT} & \multicolumn{4}{c}{Paired outcomes} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+Net & D & L & D & L & Both & D only & L only & Neither & Mean $\Delta t$\\
+\midrule
+N0 & 7 & 10 & 330 & 450 & 7 & 0 & 3 & 26 & $+7.57$\\
+N2 & 9 & 11 & 343 & 462 & 7 & 2 & 4 & 23 & $+8.86$\\
+N4 & 9 & 10 & 340 & 438 & 8 & 1 & 2 & 25 & $+15.00$\\
+N5 & 6 & 9 & 358 & 465 & 5 & 1 & 4 & 26 & $+14.40$\\
+\bottomrule
+\end{tabular*}\par}
+At 32 robots under N2, D-learn completed 2/12 versus 3/12 for D-rule despite leading overall. With 50 robots it qualified a single team across all profiles, in N2 with eight ports and nominal charge. These results do not demonstrate a monotonic benefit from increasing fleet size.
+
+\stepArt{fig04_learning}{0.91}{4}{Development only. The final validation loss fell from 0.591 to 0.571 between DAgger rounds, while completed validation teams fell from 13/15 to 11/15. The locked student is round 1.}
+\stepSource{Evidence \quad paired.csv, audit/pairs.csv, checkpoints/bc, dagger8/r1, dagger8/r2 and dagger8/summary.json.}
+
+\stepPage
+\section{Discussion}
+\stepHeading{MECHANISM \quad DELAY}{How many actions can fit in 240 ticks?}
+The locked server permits one outstanding command. Each batch takes three ticks to reach the server, three to return, and one physical update before the next eligible observation. Applied states are $7,14,\ldots,238$. Thus even uninterrupted N4 service allows at most $\lfloor 240/7\rfloor=34$ batches.
+
+A robot moves at most one cell per batch. It must charge to 90\% before full release, and charging adds at most five percentage points per explicit charge action. A robot cannot move and charge in the same step. With initial charge $b_i$ and Manhattan distance $d_i$ from start to EXIT, the team needs at least
+\[
+  L_{\mathrm{team}}=\max_i\left(d_i+\left\lceil\frac{90-b_i}{5}\right\rceil\right)
+\]
+batches. Ignoring walls, detours, energy drain and contention favors the controller. In job 33, robot 2 starts at $(1,11)$ with 24.3\% and EXIT is at $(24,8)$. It needs at least $26+14=40$ batches.
+
+\stepLead{\textbf{All 36 fixtures exceed the limit.} The lower bounds range from 40 to 50, above the 34 available batches. Even optimal routes cannot produce full-team success under this particular combination of delay, command protocol, charging rules and horizon.}
+
+\stepBlock{Exploratory control \quad Can recent reports restore planning?}
+We compared two Step 9 development layouts with 16 robots, four ports and nominal batteries, using link seeds 91700 and 91701. The server kept the newest delivered packet per source after the previous action. It required every source, age below eight ticks and no intervening execution. It projected idle drain from reports. The receiving bus vetoed stale or inconsistent positions, energy or station status. Hungarian assignment and EECBS were unchanged.
+
+\stepTable{tab:dev}{Development only, N2. Solved counts successful route calls. Active counts applied batches with moves or services. Each row represents one team of 16.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Seed & Reports & Steps & Solved & Applied & Active & EXIT & QTSR & Violations\\
+\midrule
+91700 & Same tick & 0 & 0 & 0 & 0 & 0 & 0/1 & 0\\
+91700 & Latest & 52 & 31 & 52 & 48 & 4 & 0/1 & 0\\
+91701 & Same tick & 0 & 0 & 0 & 0 & 0 & 0/1 & 0\\
+91701 & Latest & 53 & 22 & 53 & 49 & 6 & 0/1 & 0\\
+\bottomrule
+\end{tabular*}\par}
+The two synchronous traces matched the frozen implementation. Both reached the horizon. The guarded variant restored planning and qualified 10/32 robots, but depletion ended both runs at ticks 190 and 208. Under N0 on the first layout, the two modes produced identical frames and qualified 16/16 at tick 100. These checks support a role for synchronization in planning availability. They do not establish improved team completion.
+\stepSource{Evidence \quad audit/N4\_bounds.csv, audit/N4\_robots.csv, dev/dev.csv, dev/checks.json and dev traces.}
+
+\stepPage
+\section{Threats to Validity}
+\stepBlock{Sampling and dependence}
+Each fully specified cell contains three map families with one placement and link seed per family. The 36 fixtures per profile reuse these families across loads, capacity and battery conditions. The 1,176 robot outcomes per profile are clustered within teams. Counting them as independent trials would overstate precision.
+
+\stepTable{tab:family}{Qualified teams by map family and profile. Each entry gives C / D / L, each out of 12. Different loads and capacities within a row share the same family seed.}
+{\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Family & N0 & N2 & N4 & N5\\
+\midrule
+Cross-passages & 9 / 2 / 2 & 0 / 3 / 3 & 0 / 3 / 2 & 9 / 1 / 2\\
+Rooms with doors & 8 / 2 / 4 & 0 / 3 / 4 & 0 / 2 / 4 & 6 / 2 / 4\\
+Offset aisles & 8 / 3 / 4 & 0 / 3 / 4 & 0 / 4 / 4 & 8 / 3 / 3\\
+\bottomrule
+\end{tabular*}\par}
+
+\stepBlock{What the comparison identifies}
+C9A-net and D-rule differ in dispatch, information, routing, charging and communication. A shared seed pairs the environment and loss generator. Different senders, channels and traffic volumes produce different packet histories. The N4 impossibility result depends on single-step commands and explicit charging. Buffered paths or autonomous charging would change the bound.
+
+The students inherit movement and safety logic from D-rule. Their local station scores can alter downstream queues. The branches also differ in topology, port counts, battery distributions and release schedules. The contrast between branches cannot isolate a fleet-size effect. The development control combines freshness checks with a revised admission rule on two maps.
+
+\stepBlock{Selection and measurement}
+A failed run contributes zero team success and retains its observed qualified exits. Waiting is measured only among robots that docked. Makespan comparisons condition on joint success. The selected pairs can change with profile. Jobs 244, 253 and 446 reached a raw success state but qualified only 30/32, 30/32 and 49/50 robots. Their teams count as failures.
+
+No recorded violation in simulation establishes a hardware guarantee. Parallel execution affects wall time. Central server response includes interprocess and planning delay, while decentralized latency covers the policy call. Neither latency nor network recovery has a common measurement boundary across architectures.
+
+\stepBlock{What would justify a crossover claim?}
+The registered analysis is descriptive. All heatmap cells carry an evidence warning. A threshold study would predefine a practically important QTSR gap, sample additional independent map families and seeds near candidate crossings, and estimate paired uncertainty by family. It would verify the sign and magnitude on neighboring loads, capacities and a fresh holdout. Two loss levels cannot locate a loss threshold.
+\stepSource{Evidence \quad step10\_protocol.md, tables/family.csv and tables/completed\_below\_target.csv.}
+
+\stepPage
+\stepHeading{SUPPLEMENT \quad SYSTEM DESIGN}{What can each controller observe?}
+\stepArt{fig01_architecture}{1}{1}{The central server sees delivered reports. Decentralized policies receive detached local views. Both systems use the same physical movement, port and EXIT checks.}
+\stepArt{fig02_training}{1}{2}{Training only. Expert assignment supplies station labels. EECBS generates routes. Behavior cloning (BC) initializes the student. DAgger adds relabeled student states.}
+\stepArt{fig03_localview}{1}{3}{Robot sensing uses Chebyshev distance. Peer and station links use Manhattan distance. A station commitment expires and confers no right of entry.}
+\stepBlock{The learned decision}
+The shared multilayer perceptron scores each feasible station and a defer option. The student may defer at most twice before committing, subject to local energy and docking checks. All other service and movement decisions use the inherited controller. The same NumPy weights run on each robot with the teacher disabled.
+\stepSource{Implementation \quad bc\_agent.py, local\_sim/sensing.py, local\_sim/network\_adapter.py, train7.py and train8.py.}
+
+\stepPage
+\stepHeading{SUPPLEMENT \quad SERVICE}{Who gets served as fleets grow?}
+\stepArt{fig05_load}{0.97}{5}{Branch B. Each load includes two port counts, two energy classes and three families. The completion gap at 50 robots is largest under N0 and N5.}
+\stepArt{fig06_wait}{0.97}{6}{Eligible request to first dock, including travel. The 95th percentile pools served robots within a profile and method. Unserved robots remain in the adjacent counts.}
+C9A-net served 1,003 of 1,176 requests in N0, versus 771 for D-rule. A lower conditional wait can coincide with more unserved requests. Under N2, C9A-net served no requests, so its wait distribution is undefined.
+\stepSource{Evidence \quad summary.csv, runs.csv and tables/load.csv.}
+
+\stepPage
+\stepHeading{SUPPLEMENT \quad TIME AND LOSS}{What does each clock measure?}
+\stepArt{fig07_time}{0.98}{7}{Simulated completion time is conditional on paired success. Elapsed wall time describes the measured execution of all 36 runs per method and profile.}
+\stepArt{fig08_loss}{0.98}{8}{Nominal versus 30\% loss. Robot totals count only qualified exits. Cases at 10\% and 50\% loss did not enter this experiment.}
+
+\stepBlock{Operational costs}
+Under N0, median transmitted volumes were 0.68, 2.82 and 2.61 MB per episode for C, D and L respectively, using decimal MB. Message counts reflect the modeled broadcast and point-to-point implementation. Complete CPU time for the central solver process tree was unavailable. Under N5, central recovery is the first applied command after reconnection. Local recovery is the first delivered packet. Both had a median of zero extra ticks under these different definitions.
+
+The paired tables use right minus left for makespan. Negative values favor the right-hand method. Network degradation uses nominal minus impaired QTSR, the reverse of the signed change in the original network-delta file.
+\stepSource{Evidence \quad paired.csv, summary.csv, network\_deltas.csv and audit/jobs.csv.}
+\ifdefined\StepElevenEmbedded\let\stepFinish\relax\else\def\stepFinish{\end{document}}\fi
+\stepFinish

@@ -1,0 +1,9 @@
+{
+  "primary": 384,
+  "pilot": 24,
+  "extra": 8,
+  "missing": [],
+  "violations": 0,
+  "errors": [],
+  "design_sha256": "281c4dcef741dce3561058da50e4d4ef5077e16f01c8be94182da7478d191964"
+}

@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+# regenerated outputs of the reproduction scripts
+Smoke Step*/
+Benchmark lap lai/
+Report lap lai/
+Replay */
+Step 9 reproduction/
+Lan chay Step */
+# large data lives on Hugging Face (restore with scripts/download_data.py)
+evidence-step10/execution/
+evidence-step10/replays/
+evidence-step10/interim*/
+study12/rows/
+study12/replays/
+data-step6/
+dagger8/
+partial7/
+outage7/
+evidence/
+evidence-step[2-9]/
+evidence-step11/
+# legacy archive is a release asset
+multi-robot-windows-moc-4-centralized-hop-nhat-9a.zip

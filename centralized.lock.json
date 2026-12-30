@@ -1,0 +1,42 @@
+{
+  "name": "C9A-ideal",
+  "role": [
+    "centralized reference",
+    "offline teacher"
+  ],
+  "archive": "multi-robot-windows-moc-4-centralized-hop-nhat-9a.zip",
+  "sha256": "d2b8072ba38c1010f1cb8025e51a4a0865b54eb0ccca33ae511f03bd4e4e29d2",
+  "options": {
+    "path_planner": "eecbs",
+    "assignment_policy": "hungarian_slots",
+    "waiting_policy": "dedicated",
+    "exit_policy": "flow",
+    "charge_target": 90.0,
+    "eecbs_weight": 1.2,
+    "assignment_safety_margin": 2.0,
+    "charging_policy": {
+      "trigger": "fixed",
+      "queue": "assigned",
+      "charge": "stabilize",
+      "move_drain": 0.5,
+      "wait_drain": 0.1,
+      "charge_rate": 5.0,
+      "reserve": 2.0
+    }
+  },
+  "retry_limit": 2,
+  "budget": {
+    "max_ticks": 240,
+    "wall_seconds": 35,
+    "solver_cutoff_seconds": 2,
+    "throughput_horizon": 120
+  },
+  "exit_soc": 50,
+  "pilot_case": "rooms-s1-n50-m8-tight",
+  "pilot_hash": "6df251177834d318b9a82d70c5bc1651a6e86b7abf8eab70125701245bfa9f7e",
+  "defaults_in_archive": {
+    "request_threshold": 30,
+    "stabilization_target": 20
+  },
+  "entrypoint": "benchmarks.moc4.run_case(case, options, retry_limit=2)"
+}

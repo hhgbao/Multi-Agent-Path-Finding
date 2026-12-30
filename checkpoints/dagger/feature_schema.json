@@ -1,0 +1,42 @@
+{
+  "order": [
+    "battery",
+    "below_short",
+    "after_short",
+    "visible",
+    "eligible_count",
+    "known_offline",
+    "defer",
+    "dx",
+    "dy",
+    "distance",
+    "capacity",
+    "estimated_wait",
+    "energy_slack",
+    "online",
+    "occupied",
+    "information_age",
+    "received_intents",
+    "incoming_ahead",
+    "distance_to_exit",
+    "missing_dx",
+    "missing_dy",
+    "missing_distance",
+    "missing_capacity",
+    "missing_estimated_wait",
+    "missing_energy_slack",
+    "missing_online",
+    "missing_occupied",
+    "missing_information_age",
+    "missing_received_intents",
+    "missing_incoming_ahead",
+    "missing_distance_to_exit"
+  ],
+  "unknown": "zero + missing indicator",
+  "defer": "last token before padding, zero station fields",
+  "mask": "eligible or defer, no padding",
+  "clip": [
+    -5,
+    5
+  ]
+}
